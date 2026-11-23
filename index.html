@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Happy Birthday, My Love 💕</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   
   <style>
     * {
@@ -649,6 +649,175 @@
       min-height: 24px;
     }
 
+    /* Interactive Love Letter Card */
+    #letter-window {
+      display: none;
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 18;
+      width: 91%;
+      max-width: 375px;
+      background: rgba(255, 252, 254, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-radius: 28px;
+      box-shadow: 0 24px 55px rgba(150, 30, 80, 0.24);
+      overflow: hidden;
+    }
+
+    /* Sealed Envelope View */
+    #envelope-cover {
+      padding: 20px 22px 28px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 230px;
+      height: 150px;
+      margin: 10px auto 18px;
+      background: linear-gradient(145deg, #ffd6e5, #ffb8d2);
+      border-radius: 16px;
+      box-shadow: 0 12px 26px rgba(201, 15, 100, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid #fff;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-box:active {
+      transform: scale(0.96);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 85px;
+      background: linear-gradient(180deg, #ff9ec2, #ffbfd7);
+      clip-path: polygon(0 0, 50% 88%, 100% 0);
+      z-index: 2;
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 3;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff4d79, #b30954);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 6px 15px rgba(179, 9, 84, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      animation: pulseSeal 1.8s infinite;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .envelope-hint {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #9c2b59;
+      margin-bottom: 4px;
+    }
+
+    .envelope-subhint {
+      font-size: 0.78rem;
+      color: #a86b83;
+    }
+
+    /* Opened Letter Paper View */
+    #letter-paper {
+      display: none;
+      padding: 6px 20px 22px;
+      animation: unfoldPaper 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes unfoldPaper {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-scroll-area {
+      background: linear-gradient(180deg, #fff9fb 0%, #fff2f7 100%);
+      border: 1px solid rgba(201, 15, 100, 0.14);
+      border-radius: 20px;
+      padding: 18px 16px;
+      max-height: 295px;
+      overflow-y: auto;
+      text-align: left;
+      font-family: 'Hind Siliguri', 'Noto Serif Bengali', sans-serif;
+      color: #4d2636;
+      font-size: 0.94rem;
+      line-height: 1.72;
+      box-shadow: inset 0 2px 10px rgba(201, 15, 100, 0.04);
+      margin-bottom: 14px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .letter-scroll-area::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .letter-scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(201, 15, 100, 0.25);
+      border-radius: 10px;
+    }
+
+    .letter-greeting {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #c90f64;
+      margin-bottom: 10px;
+    }
+
+    .letter-para {
+      margin-bottom: 11px;
+    }
+
+    .letter-signature {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(201, 15, 100, 0.25);
+      text-align: right;
+      font-family: 'Noto Serif Bengali', serif;
+      font-weight: 600;
+      color: #9c1450;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    /* Floating Hearts Effect */
+    .floating-love-heart {
+      position: fixed;
+      font-size: 1.4rem;
+      pointer-events: none;
+      z-index: 99;
+      animation: riseHeart 1.8s ease-out forwards;
+    }
+
+    @keyframes riseHeart {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-140px) scale(1.35); }
+    }
+
     /* Modern Floating Dock */
     .modern-dock {
       position: relative;
@@ -865,10 +1034,48 @@
       </div>
     </div>
 
-    <!-- Modern Info Popup Card -->
+    <!-- Interactive Love Letter Card -->
+    <div id="letter-window">
+      <div class="card-header">
+        <span>💌 তোমার জন্য একটি চিঠি</span>
+        <div class="close-pill" onclick="closeLetterWindow()">✕</div>
+      </div>
+
+      <!-- Step 1: Sealed Envelope -->
+      <div id="envelope-cover" onclick="unfoldLoveLetter()">
+        <div class="envelope-box">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">❤️</div>
+        </div>
+        <div class="envelope-hint">খামটি খুলতে হার্ট-এ ট্যাপ করো ✨</div>
+        <div class="envelope-subhint">Tap the seal to read your birthday letter</div>
+      </div>
+
+      <!-- Step 2: Unfolded Letter Paper -->
+      <div id="letter-paper">
+        <div class="letter-scroll-area">
+          <div class="letter-greeting">শুভ জন্মদিন! 🎉</div>
+          <p class="letter-para">আজকের এই দিনটা তোমার জীবনের অন্যতম সুন্দর একটা দিন হোক, এই দোয়াই করি।</p>
+          <p class="letter-para">সত্যি বলতে, তুমি আমার জীবনে আসার পর থেকে অনেক কিছুই বদলে গেছে। আমার ব্যস্ত বা মন খারাপের দিনগুলোতে তোমার একটুখানি হাসি আর পাশে থাকাই আমাকে সবচেয়ে বেশি শান্তি দেয়। আমি খুব গুছিয়ে কথা বলতে পারি না, কিন্তু এটা জানি যে তোমাকে আমি অনেক বেশি ভালোবাসি আর সবসময় এভাবেই ভালোবেসে যেতে চাই।</p>
+          <p class="letter-para">নতুন এই বছরে তোমার সব স্বপ্ন পূরণ হোক, তুমি সবসময় সুস্থ আর হাসিখুশি থাকো। সারাজীবন এভাবেই আমার পাশে থেকো।</p>
+          <p class="letter-para">আবারও শুভ জন্মদিন, ভালোবাসা নিও। 💕</p>
+          <div class="letter-signature">
+            — ইতি<br>
+            তোমার ইমন
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button class="ctrl-btn" onclick="foldLoveLetter()">✉️ খাম বন্ধ করো</button>
+          <button class="ctrl-btn play-main" onclick="sendFloatingHearts(event)">Send Love 💕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modern Info Popup Card (Traits) -->
     <div id="info-modal">
       <div class="card-header" style="padding: 0 0 10px;">
-        <span id="modal-title">💌 Note</span>
+        <span id="modal-title">✨ Note</span>
         <div class="close-pill" onclick="closeInfoModal()">✕</div>
       </div>
       <p id="modal-text" style="font-size: 0.95rem; color: #5c3344; line-height: 1.5; margin-bottom: 14px;"></p>
@@ -885,7 +1092,7 @@
         <div class="icon-box">📷</div>
         <div class="icon-label">Gallery</div>
       </div>
-      <div class="dock-item" onclick="openInfoModal('💌 Love Letter', 'Happy Birthday, my love! You bring warmth, joy, and light into my life every single day. 💕')">
+      <div class="dock-item" onclick="openLetterWindow()">
         <div class="icon-box">💌</div>
         <div class="icon-label">Letter</div>
       </div>
@@ -1080,6 +1287,7 @@
     function closeAllPopups() {
       document.getElementById('music-window').style.display = 'none';
       document.getElementById('gallery-window').style.display = 'none';
+      document.getElementById('letter-window').style.display = 'none';
       document.getElementById('info-modal').style.display = 'none';
       stopGallerySpecialMusic();
     }
@@ -1096,6 +1304,46 @@
 
     function handleNo() {
       document.getElementById('cake-question').textContent = 'Take your time... the wish is all yours! 🕯️';
+    }
+
+    /* Interactive Love Letter Functions */
+    function openLetterWindow() {
+      closeAllPopups();
+      foldLoveLetter();
+      document.getElementById('letter-window').style.display = 'block';
+    }
+
+    function closeLetterWindow() {
+      document.getElementById('letter-window').style.display = 'none';
+    }
+
+    function unfoldLoveLetter() {
+      document.getElementById('envelope-cover').style.display = 'none';
+      document.getElementById('letter-paper').style.display = 'block';
+      sendFloatingHearts();
+    }
+
+    function foldLoveLetter() {
+      document.getElementById('letter-paper').style.display = 'none';
+      document.getElementById('envelope-cover').style.display = 'block';
+    }
+
+    function sendFloatingHearts(e) {
+      const symbols = ['❤️', '💕', '💖', '✨', '🌸'];
+      const baseX = e && e.clientX ? e.clientX : window.innerWidth / 2;
+      const baseY = e && e.clientY ? e.clientY : window.innerHeight * 0.6;
+
+      for (let i = 0; i < 8; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-love-heart';
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        const offsetX = (Math.random() - 0.5) * 140;
+        heart.style.left = `${baseX + offsetX}px`;
+        heart.style.top = `${baseY}px`;
+        heart.style.animationDelay = `${i * 0.08}s`;
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+      }
     }
 
     /* Playlist & Synced Lyrics Logic (5 Tracks in Music Section) */
@@ -1337,7 +1585,6 @@
 
     function playGallerySpecialTrack(trackFile) {
       const gAudio = document.getElementById('gallery-special-music');
-      // If the exact same track is already playing (e.g. moving from Memory 24 to Memory 25), keep it playing smoothly
       if (currentGalleryAudioSrc === trackFile && !gAudio.paused) {
         return;
       }
@@ -1358,16 +1605,11 @@
       preloadAdjacentPhotos(currentPhotoIdx);
       pauseAudio();
 
-      // Memory 24 (photo23.jpg) & Memory 25 (photo24.jpg) -> play song1.mp3
       if (photo.src === 'photo23.jpg' || photo.src === 'photo24.jpg') {
         playGallerySpecialTrack('song1.mp3');
-      } 
-      // Memory 38 (photo37.jpg) -> play song5.mp3
-      else if (photo.src === 'photo37.jpg') {
+      } else if (photo.src === 'photo37.jpg') {
         playGallerySpecialTrack('song5.mp3');
-      } 
-      // All other photos -> silence
-      else {
+      } else {
         stopGallerySpecialMusic();
       }
     }
@@ -1396,4 +1638,3 @@
   </script>
 </body>
 </html>
-
