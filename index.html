@@ -285,6 +285,168 @@
       50% { box-shadow: 0 8px 28px rgba(255, 42, 109, 0.7); }
     }
 
+    /* ROMANTIC PIN LOCK SCREEN */
+    #pin-lock-screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 55;
+      display: none;
+      opacity: 0;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at 25% 20%, #ffdde8 0%, #f8eef4 50%, #e9d8f7 100%);
+      font-family: 'Poppins', sans-serif;
+      transition: opacity 0.6s ease;
+      padding: 16px;
+    }
+
+    #pin-lock-screen.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .pin-card {
+      width: 92%;
+      max-width: 350px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 32px;
+      padding: 24px 20px 22px;
+      box-shadow: 0 24px 55px rgba(175, 40, 95, 0.16);
+      text-align: center;
+    }
+
+    .lock-icon-badge {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff7aa8, #c90f64);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 8px 20px rgba(201, 15, 100, 0.28);
+    }
+
+    .pin-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #801b47;
+      margin-bottom: 6px;
+    }
+
+    .pin-hint-pill {
+      display: inline-block;
+      background: rgba(201, 15, 100, 0.08);
+      border: 1px solid rgba(201, 15, 100, 0.16);
+      color: #9c1450;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+    }
+
+    .pin-dots-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .pin-dot {
+      width: 36px;
+      height: 42px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1.5px solid rgba(201, 15, 100, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #c90f64;
+      box-shadow: inset 0 2px 5px rgba(201, 15, 100, 0.05);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pin-dot.filled {
+      background: linear-gradient(135deg, #ff4d79, #c90f64);
+      border-color: #c90f64;
+      color: #fff;
+      transform: scale(1.06);
+      box-shadow: 0 5px 12px rgba(201, 15, 100, 0.25);
+    }
+
+    .pin-dots-row.shake {
+      animation: shakeRow 0.42s ease;
+    }
+
+    @keyframes shakeRow {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .pin-status-msg {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.8rem;
+      color: #9c5b75;
+      min-height: 20px;
+      margin-bottom: 14px;
+    }
+
+    .pin-status-msg.error {
+      color: #d90429;
+      font-weight: 600;
+    }
+
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 265px;
+      margin: 0 auto;
+    }
+
+    .key-btn {
+      height: 52px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: linear-gradient(145deg, #ffffff, #ffeef5);
+      box-shadow: 0 5px 12px rgba(180, 50, 100, 0.09);
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #801b47;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .key-btn:active {
+      transform: scale(0.92);
+      background: #ffd9e8;
+    }
+
+    .key-btn.key-action {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #9c3d63;
+      background: rgba(255, 255, 255, 0.65);
+    }
+
     /* SCENE 4: MODERN CELEBRATION HUB */
     #modern-hub {
       position: fixed;
@@ -1381,9 +1543,42 @@
         <div class="count-text">and... make it count</div>
         <div class="script-hb">Happy Birthday</div>
         <div class="bloom-sub">Here's to a year that blooms</div>
-        <button class="cta-button" onclick="openModernHub()">
+        <button class="cta-button" onclick="openPinLockScreen()">
           Start the Celebration 🎉
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROMANTIC PIN LOCK SCREEN -->
+  <div id="pin-lock-screen">
+    <div class="pin-card">
+      <div class="lock-icon-badge">🔐</div>
+      <div class="pin-title">Enter Secret Date</div>
+      <div class="pin-hint-pill">💡 হিন্ট: আমাদের commitment-এ যাওয়ার date</div>
+
+      <div class="pin-dots-row" id="pin-dots-row">
+        <div class="pin-dot" id="pin-dot-0"></div>
+        <div class="pin-dot" id="pin-dot-1"></div>
+        <div class="pin-dot" id="pin-dot-2"></div>
+        <div class="pin-dot" id="pin-dot-3"></div>
+        <div class="pin-dot" id="pin-dot-4"></div>
+      </div>
+      <div class="pin-status-msg" id="pin-status-msg">৫ সংখ্যার গোপন তারিখটি দাও 💕</div>
+
+      <div class="pin-keypad">
+        <button class="key-btn" onclick="pressPinDigit('1')">1</button>
+        <button class="key-btn" onclick="pressPinDigit('2')">2</button>
+        <button class="key-btn" onclick="pressPinDigit('3')">3</button>
+        <button class="key-btn" onclick="pressPinDigit('4')">4</button>
+        <button class="key-btn" onclick="pressPinDigit('5')">5</button>
+        <button class="key-btn" onclick="pressPinDigit('6')">6</button>
+        <button class="key-btn" onclick="pressPinDigit('7')">7</button>
+        <button class="key-btn" onclick="pressPinDigit('8')">8</button>
+        <button class="key-btn" onclick="pressPinDigit('9')">9</button>
+        <button class="key-btn key-action" onclick="clearPinInput()">Clear</button>
+        <button class="key-btn" onclick="pressPinDigit('0')">0</button>
+        <button class="key-btn key-action" onclick="backspacePinDigit()">⌫</button>
       </div>
     </div>
   </div>
@@ -1750,7 +1945,6 @@
         ctx.stroke();
       }
 
-      // Denser canopy: 320 heart blossoms filling the heart shape and branches
       for (let i = 0; i < 320; i++) {
         const t = Math.random() * Math.PI * 2;
         const r = Math.pow(Math.random(), 0.55);
@@ -1790,16 +1984,87 @@
       }, 900);
     }
 
-    /* Modern Hub Controls */
-    function openModernHub() {
+    /* Romantic PIN Lock Screen Logic (PIN: 26926) */
+    const SECRET_PIN = '26926';
+    let enteredPin = '';
+
+    function openPinLockScreen() {
       isIntroActive = false;
       const intro = document.getElementById('intro-stage');
-      const hub = document.getElementById('modern-hub');
+      const lockScreen = document.getElementById('pin-lock-screen');
       intro.style.opacity = '0';
       setTimeout(() => {
         intro.style.display = 'none';
+        lockScreen.classList.add('active');
+        clearPinInput();
+      }, 600);
+    }
+
+    function updatePinDots() {
+      for (let i = 0; i < 5; i++) {
+        const dot = document.getElementById(`pin-dot-${i}`);
+        if (i < enteredPin.length) {
+          dot.classList.add('filled');
+          dot.textContent = '♥';
+        } else {
+          dot.classList.remove('filled');
+          dot.textContent = '';
+        }
+      }
+    }
+
+    function pressPinDigit(digit) {
+      if (enteredPin.length >= 5) return;
+      enteredPin += digit;
+      updatePinDots();
+
+      const statusEl = document.getElementById('pin-status-msg');
+      statusEl.classList.remove('error');
+      statusEl.textContent = '৫ সংখ্যার গোপন তারিখটি দাও 💕';
+
+      if (enteredPin.length === 5) {
+        if (enteredPin === SECRET_PIN) {
+          statusEl.textContent = 'Unlocked! Happy Birthday, My Love ❤️';
+          sendFloatingHearts();
+          setTimeout(() => {
+            unlockCelebrationHub();
+          }, 450);
+        } else {
+          const row = document.getElementById('pin-dots-row');
+          row.classList.add('shake');
+          statusEl.classList.add('error');
+          statusEl.textContent = 'ভুল তারিখ! আবার চেষ্টা করো 🥺';
+          setTimeout(() => {
+            row.classList.remove('shake');
+            enteredPin = '';
+            updatePinDots();
+          }, 550);
+        }
+      }
+    }
+
+    function backspacePinDigit() {
+      if (enteredPin.length === 0) return;
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots();
+    }
+
+    function clearPinInput() {
+      enteredPin = '';
+      updatePinDots();
+      const statusEl = document.getElementById('pin-status-msg');
+      statusEl.classList.remove('error');
+      statusEl.textContent = '৫ সংখ্যার গোপন তারিখটি দাও 💕';
+    }
+
+    function unlockCelebrationHub() {
+      const lockScreen = document.getElementById('pin-lock-screen');
+      const hub = document.getElementById('modern-hub');
+      lockScreen.style.opacity = '0';
+      setTimeout(() => {
+        lockScreen.style.display = 'none';
         hub.classList.add('active');
-      }, 700);
+      }, 600);
     }
 
     let currentGalleryAudioSrc = '';
